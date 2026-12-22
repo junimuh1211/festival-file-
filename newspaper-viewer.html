@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#143d39">
+  <title>전기안전신문 1회 | ECS</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    *{box-sizing:border-box}
+    body{margin:0;height:100vh;height:100dvh;display:flex;flex-direction:column;background:#dce7df;color:#193b36;font-family:'Noto Sans KR',sans-serif}
+    .toolbar{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:64px;padding:10px 24px;background:#fff;border-bottom:1px solid #cbd9d0}
+    .identity{display:flex;align-items:center;gap:14px;min-width:0}
+    .identity a{color:#164b42;font-size:19px;font-weight:800;text-decoration:none}
+    .identity h1{margin:0;padding-left:14px;border-left:1px solid #cbd9d0;font-size:15px;line-height:1.4;white-space:nowrap}
+    .zoom-controls{display:flex;align-items:center;gap:8px;flex:none}
+    button{display:grid;place-items:center;width:40px;height:40px;padding:0;border:1px solid #bed3c4;border-radius:4px;background:#f6faf6;color:#164b42;font:inherit;font-size:24px;line-height:1;cursor:pointer}
+    button:hover:not(:disabled){background:#e2f1e6}
+    button:disabled{opacity:.45;cursor:default}
+    button:focus-visible,a:focus-visible{outline:3px solid #ef7c50;outline-offset:3px}
+    output{min-width:48px;text-align:center;font-size:14px;font-weight:800}
+    .page{flex:1;min-height:0;overflow:auto;overscroll-behavior:contain}
+    .newspaper{display:block;width:var(--newspaper-width,100%);max-width:none;height:auto;margin:0 auto}
+    @media(max-width:480px){.toolbar{padding:10px 12px}.identity{gap:8px}.identity a{font-size:16px}.identity h1{padding-left:8px;font-size:12px}.zoom-controls{gap:4px}button{width:36px;height:36px}output{min-width:40px;font-size:12px}}
+  </style>
+</head>
+<body>
+  <header class="toolbar">
+    <div class="identity"><a href="index.html?page=activities" aria-label="활동 사진으로 돌아가기">ECS</a><h1 id="issue-title">전기안전신문 1회</h1></div>
+    <div class="zoom-controls" role="group" aria-label="신문 확대 및 축소">
+      <button id="zoom-out" type="button" aria-label="축소" title="축소">−</button>
+      <output id="zoom-level" aria-live="polite">100%</output>
+      <button id="zoom-in" type="button" aria-label="확대" title="확대">+</button>
+      <button id="zoom-fit" type="button" aria-label="너비에 맞추기" title="너비에 맞추기">↔</button>
+    </div>
+  </header>
+  <main class="page" id="page" tabindex="0" aria-label="전기안전신문">
+    <img class="newspaper" id="newspaper" src="KHNP 전기신문 (1) 안전수정.png" alt="KHNP 전기신문 1회 안전 안내 수정본">
+  </main>
+  <script>
+    const page = document.getElementById('page');
+    const newspaper = document.getElementById('newspaper');
+    const issue = new URLSearchParams(window.location.search).get('issue') === '2' ? 2 : 1;
+    if (issue === 2) {
+      document.title = '전기안전신문 2회 | ECS';
+      document.getElementById('issue-title').textContent = '전기안전신문 2회';
+      newspaper.src = 'KHNP 전기신문 (2).png';
+      newspaper.alt = 'KHNP 전기신문 2회';
+    }
+    const zoomOut = document.getElementById('zoom-out');
+    const zoomIn = document.getElementById('zoom-in');
+    const zoomLevel = document.getElementById('zoom-level');
+    let zoom = 100;
+
+    function setZoom(value) {
+      const centerX = (page.scrollLeft + page.clientWidth / 2) / page.scrollWidth;
+      const centerY = (page.scrollTop + page.clientHeight / 2) / page.scrollHeight;
+      zoom = Math.max(50, Math.min(400, value));
+      newspaper.style.setProperty('--newspaper-width', `${zoom}%`);
+      zoomLevel.textContent = `${zoom}%`;
+      zoomOut.disabled = zoom === 50;
+      zoomIn.disabled = zoom === 400;
+      page.scrollLeft = centerX * page.scrollWidth - page.clientWidth / 2;
+      page.scrollTop = centerY * page.scrollHeight - page.clientHeight / 2;
+    }
+
+    zoomOut.addEventListener('click', () => setZoom(zoom - 25));
+    zoomIn.addEventListener('click', () => setZoom(zoom + 25));
+    document.getElementById('zoom-fit').addEventListener('click', () => setZoom(100));
+  </script>
+</body>
+</html>
