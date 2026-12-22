@@ -586,6 +586,143 @@
         { question: '전기설비의 정기 점검에서 기록을 남기는 이유로 알맞은 것은 무엇인가요?', answers: ['이상 추세와 유지관리 이력을 파악하기 위해', '점검 내용을 숨기기 위해', '보호장치를 생략하기 위해'], correct: 0, explanation: '측정·점검 결과를 기록하면 이상 추세를 비교하고 필요한 유지관리 조치를 계획하는 데 도움이 돼요.' }
       ]
     };
+    const mediumQuestionUpdates = [
+      { question: '감전재해에서 인체 통전 특성으로 직접 고려할 세 요소의 조합은?', answers: ['통전전류·통전시간·인체 통전경로', '정격전압·차단용량·접지저항', '전선 허용전류·포설방법·주위온도', '보호구 등급·작업허가·차단기 정격', '절연저항·접지저항·누전차단기 감도'], correct: 0 },
+      { question: '정상 상태의 충전부에 사람이 직접 접촉하는 감전 형태는?', answers: ['직접 접촉', '간접 접촉', '보폭전압 접촉', '정전기 방전', '지락 접촉'], correct: 0 },
+      { question: '절연고장으로 전압이 생긴 기기 외함에 사람이 접촉하는 형태는?', answers: ['간접 접촉', '직접 접촉', '상간 단락', '정전 유도', '보폭전압 접촉'], correct: 0 },
+      { question: '같은 전압 조건에서 인체 통전전류가 커질 수 있는 상태는?', answers: ['피부가 젖어 인체 저항이 낮아진 상태', '건조한 절연장갑을 정상 착용한 상태', '절연성이 확보된 발판 위에 선 상태', '충전부와 접촉하지 않은 상태', '전원과 분리된 기기를 다루는 상태'], correct: 0 },
+      { question: '지락점 주변에서 두 발이 딛는 지점 사이의 전위차는?', answers: ['보폭전압', '접촉전압', '이전전압', '상전압', '절연내력'], correct: 0 },
+      { question: '정전 작업에서 예기치 않은 재투입을 막는 적절한 조치는?', answers: ['전원 격리 후 잠금·표지를 하고 무전압을 확인한다.', '정지 버튼만 누르고 운전 표시등을 확인한다.', '차단기를 열어 두되 잠금은 생략한다.', '작업자끼리 구두로 알리고 바로 작업한다.', '퓨즈를 분리하고 검전 없이 작업한다.'], correct: 0 },
+      { question: '전원 차단 후 작업구간의 무전압을 확인하는 방법으로 적절한 것은?', answers: ['적합한 검전기로 작업구간의 도체를 확인한다.', '차단기 손잡이가 OFF인지 확인한다.', '설비의 운전 표시등이 꺼졌는지 본다.', '비접촉식 검전기만 대고 무전압으로 판단한다.', '제어반의 전압계가 0인지 확인한다.'], correct: 0 },
+      { question: '전원을 차단한 축전기·콘덴서에서 추가로 주의해야 할 위험은?', answers: ['저장된 잔류 전하에 의한 감전', '접지저항이 자동으로 0이 되는 현상', '과전류 차단기의 정격이 커지는 현상', '절연물이 즉시 정상 회복되는 현상', '중성선에 정상 부하전류가 계속 흐르는 현상'], correct: 0 },
+      { question: '인화성 가스가 있는 장소에서 정전기 방전이 위험한 직접적인 이유는?', answers: ['방전 불꽃이 가연성 혼합기의 점화원이 될 수 있다.', '정전기가 산소를 없애 연소를 촉진한다.', '정전기 방전이 누전차단기의 감도를 낮춘다.', '정전기가 가스의 폭발범위를 항상 좁힌다.', '방전으로 보호도체의 허용전류가 증가한다.'], correct: 0 },
+      { question: '폭발위험장소에 설치할 방폭기기를 선정할 때 확인할 사항은?', answers: ['위험장소 구분과 가스·분진 그룹, 온도 등급', '외함의 방수등급만', '기기의 정격전류를 가능한 크게 하는 것', '전원전압과 외함 색상만', '일반 장소용 기기의 절연등급만'], correct: 0 },
+      { question: '누전차단기가 동작한 뒤 재투입 전에 우선할 조치는?', answers: ['누전 원인을 조사하고 안전을 확인한다.', '정격이 더 큰 차단기로 바로 교체한다.', '잠시 기다린 뒤 원인 확인 없이 재투입한다.', '누전차단기를 우회해 회로를 사용한다.', '차단기 시험 버튼을 누른 뒤 곧바로 재투입한다.'], correct: 0 },
+      { question: '보호접지의 주된 목적을 가장 정확히 설명한 것은?', answers: ['고장전류 경로를 형성해 노출도전부의 위험전압을 낮추고 보호장치 동작을 돕는다.', '정상 부하전류를 보호도체로 보내 중성선을 대체한다.', '모든 종류의 누전을 접지극에서 완전히 없앤다.', '과부하가 발생해도 과전류 차단기가 동작하지 않게 한다.', '전기기기의 사용전압을 일정하게 높인다.'], correct: 0 },
+      { question: '누전차단기가 검출해 회로를 차단하는 기본 원리는?', answers: ['회로로 들어가고 나오는 전류의 차이인 누설전류를 검출한다.', '부하전류가 정격전류보다 조금만 커져도 검출한다.', '접지극의 저항값을 직접 측정해 검출한다.', '전선의 절연저항을 운전 중 계속 측정한다.', '전원 주파수가 변할 때만 검출한다.'], correct: 0 },
+      { question: '과전류 보호장치가 주로 보호하는 고장 상태의 조합은?', answers: ['과부하와 단락', '누전과 정전기 방전', '저전압과 역률 저하', '절연저항 저하와 접지저항 증가만', '주파수 변동과 전압 불평형만'], correct: 0 },
+      { question: '단락 사고를 과부하와 구별하는 대표적인 특징은?', answers: ['서로 다른 전위의 도체가 낮은 임피던스로 연결되어 큰 고장전류가 흐른다.', '정격을 넘는 부하전류가 비교적 지속적으로 흐른다.', '절연 열화로 대지 방향 누설전류만 흐른다.', '회로가 끊겨 전류가 흐르지 않는다.', '정전기 전하가 금속 표면에 축적된다.'], correct: 0 },
+      { question: '전기 아크가 발생할 때 작업자에게 직접 우려되는 대표 위험은?', answers: ['고온과 강한 복사광에 의한 화상·화재', '정상 부하전류의 일시적인 감소', '보폭전압이 항상 0이 되는 현상', '전선의 허용전류가 증가하는 현상', '누전차단기의 시험회로가 자동 복구되는 현상'], correct: 0 },
+      { question: '작업 전 전기 위험요인을 파악하는 주된 목적은?', answers: ['위험에 맞는 격리·방호·보호구 등 예방조치를 미리 정하기 위해', '작업이 끝난 뒤 사고 원인만 기록하기 위해', '작업허가와 안전조치를 생략하기 위해', '모든 작업을 활선 상태로 전환하기 위해', '설비 점검 주기를 임의로 늘리기 위해'], correct: 0 },
+      { question: '다른 작업자의 전원 재투입을 방지하는 데 가장 확실한 방법은?', answers: ['작업자별 잠금과 표지 등 정해진 에너지 격리 절차를 적용한다.', '차단기 위치를 동료에게 구두로 알린다.', '운전 버튼에만 작업 중 표지를 붙인다.', '작업 중 차단기를 열어 둔 채 감시자를 둔다.', '작업 시간을 짧게 정해 전원 차단을 생략한다.'], correct: 0 },
+      { question: '무전압 확인 시 검전기의 정상 작동까지 확인하는 적절한 절차는?', answers: ['검전 전·후에 검전기 기능을 확인하고 작업구간을 검전한다.', '검전기 전원 표시가 켜지면 회로는 무전압으로 본다.', '분전반 한 지점만 검전하고 전체 회로를 무전압으로 본다.', '차단기 개방 표시를 검전 대신 사용한다.', '검전기를 작업 전에 한 번만 확인하고 도체는 검사하지 않는다.'], correct: 0 },
+      { question: '절연용 보호구를 사용하기 전에 확인할 항목으로 가장 적절한 것은?', answers: ['작업전압에 맞는 등급과 손상·시험 상태', '보호구의 색상과 제조사 로고', '구입 연도만', '사용자의 작업 경력만', '외관이 깨끗한지만 확인하고 정격은 생략'], correct: 0 },
+      { question: '절연 고장으로 전기기기의 금속 외함에 위험전압이 생기는 주된 원인은?', answers: ['충전부가 절연 파괴로 외함에 접촉한 경우', '중성선에 정상 부하전류가 흐르는 경우', '정전기 전하가 절연체 표면에 축적된 경우', '과전류 차단기가 정격 이내에서 동작한 경우', '전압계가 회로에 병렬로 연결된 경우'], correct: 0 },
+      { question: '도전성 설비 사이의 전위차와 정전기 방전 위험을 줄이는 연결 조치는?', answers: ['본딩으로 도전성 부분을 전기적으로 연결한다.', '중성선을 보호도체 대신 외함에 연결한다.', '도전성 설비를 서로 절연해 전위를 분리한다.', '과전류 차단기의 정격전류를 높인다.', '설비 표면에 절연유를 바른다.'], correct: 0 },
+      { question: '절연 열화가 진행된 전기설비에서 우려되는 결과의 조합은?', answers: ['누설전류·지락과 감전·화재 위험', '허용전류 증가와 전압강하 감소', '접지저항의 자동 감소와 보호성능 향상', '정전기 발생 억제와 절연회복', '차단용량 증가와 단락전류 제거'], correct: 0 },
+      { question: '전기 접속부가 과열되는 대표적인 원인은?', answers: ['접속 불량으로 접촉저항이 증가한 경우', '회로의 부하전류가 정격보다 낮은 경우', '주위 온도가 낮아 방열이 잘되는 경우', '전선의 절연저항이 높은 경우', '보호도체가 정상적으로 연속된 경우'], correct: 0 },
+      { question: '폭발위험장소에서 전기설비 점검 전 우선 확인할 사항은?', answers: ['작업허가와 위험장소 구분, 점화원 통제 절차', '일반 장소와 같은 작업 절차만', '방폭기기 명판을 가리고 작업하는 것', '환기 상태와 무관하게 즉시 활선 점검하는 것', '정전기 접지·본딩을 점검에서 제외하는 것'], correct: 0 },
+      { question: '감전·낙뢰 위험을 줄이기 위한 전기설비 점검 항목의 조합은?', answers: ['접지설비와 피뢰설비의 상태', '조명 색온도와 실내 소음', '케이블 표면 색상과 작업복 재질', '전동기 회전방향과 윤활유 상태만', '분전반 외관 도장과 문 손잡이만'], correct: 0 },
+      { question: '감전 사고자를 구조할 때 구조자가 가장 먼저 고려할 것은?', answers: ['자신의 안전을 확보하고 전원을 안전하게 차단·신고한다.', '피해자를 맨손으로 즉시 끌어낸다.', '절연 여부를 확인하지 않고 금속 도구로 분리한다.', '차단기를 반복 투입해 기기 동작을 확인한다.', '주변에 알리지 않고 구조를 단독으로 진행한다.'], correct: 0 },
+      { question: '불가피하게 활선 작업을 수행해야 할 때 필요한 조건은?', answers: ['자격·작업절차·적합한 절연보호구와 방호조치를 갖춘다.', '작업 시간을 줄이면 누구나 수행할 수 있다.', '작업허가가 있으면 보호구는 생략할 수 있다.', '절연장갑만 있으면 위험성 평가가 필요 없다.', '동료가 지켜보면 무자격자도 작업할 수 있다.'], correct: 0 },
+      { question: '충전부와의 직접 접촉을 막는 기본적인 보호 방법은?', answers: ['충전부를 절연하거나 덮개·울타리로 접근을 방지한다.', '보호접지만 설치하고 충전부는 노출한다.', '누전차단기만 설치하고 충전부에 접근한다.', '경고표지만 붙이고 방호물을 제거한다.', '작업자의 주의에만 의존한다.'], correct: 0 },
+      { question: '금속 외함에서 누전이 의심될 때 안전한 조치는?', answers: ['접촉을 막고 안전하게 전원을 차단한 뒤 자격자에게 점검을 요청한다.', '절연장갑을 끼고 외함을 만져 확인한다.', '누전차단기를 반복 투입해 정상 여부를 본다.', '외함에 임의로 접지선을 연결하고 계속 사용한다.', '마른 천으로 닦은 뒤 바로 운전한다.'], correct: 0 }
+    ];
+    quizSets.medium.forEach((question, index) => {
+      Object.assign(question, mediumQuestionUpdates[index]);
+    });
+    quizSets.medium.push(
+      { question: '일반 전기기계·기구의 감전방지용 누전차단기 기준으로 알맞은 것은?', answers: ['30 mA 이하·0.03초 이내', '30 mA 이하·0.1초 이내', '200 mA 이하·0.03초 이내', '100 mA 이하·0.1초 이내', '500 mA 이하·0.3초 이내'], correct: 0, kind: 'numeric', explanation: '산업안전보건기준에 관한 규칙 제304조의 일반 기준은 정격감도전류 30 mA 이하, 작동시간 0.03초 이내예요.' },
+      { question: '정격전부하전류 50 A 이상인 기구의 누전차단기에 허용되는 예외 기준은?', answers: ['200 mA 이하·0.1초 이내', '30 mA 이하·0.03초 이내만 허용', '100 mA 이하·0.03초 이내', '200 mA 이하·0.03초 이내', '500 mA 이하·0.1초 이내'], correct: 0, kind: 'numeric', explanation: '정격전부하전류가 50 A 이상인 기구는 오작동 방지를 위해 정격감도전류 200 mA 이하, 작동시간 0.1초 이내로 할 수 있어요.' },
+      { question: '산업안전보건기준에 관한 규칙상 전기작업 계획서 작성 대상 전압·에너지 기준은?', answers: ['전압 50 V 초과 또는 전기에너지 250 VA 초과', '전압 50 V 이상 또는 전기에너지 250 VA 이상', '전압 30 V 초과 또는 전기에너지 100 VA 초과', '전압 150 V 초과 또는 전기에너지 250 VA 초과', '전압 1,000 V 초과인 경우만'], correct: 0, kind: 'numeric', explanation: '규칙 제38조는 해당 전압이 50 V를 넘거나 전기에너지가 250 VA를 넘는 전기작업을 작업계획서 대상에 포함해요.' },
+      { question: '전압 구분에서 저압의 교류·직류 상한값을 순서대로 고르면?', answers: ['교류 1,000 V 이하·직류 1,500 V 이하', '교류 1,500 V 이하·직류 1,000 V 이하', '교류·직류 모두 1,000 V 이하', '교류 7,000 V 이하·직류 1,500 V 이하', '교류·직류 모두 7,000 V 이하'], correct: 0, kind: 'numeric', explanation: '산업안전보건기준에 관한 규칙의 전압 정의에서 저압은 교류 1,000 V 이하 또는 직류 1,500 V 이하예요.' },
+      { question: '지면에서 수직거리로 몇 m 이내인 충전 우려 금속체가 접지 대상인가요?', answers: ['2.4 m', '1.5 m', '0.3 m', '3.0 m', '0.75 m'], correct: 0, kind: 'numeric', explanation: '규칙 제304조는 지면이나 접지된 금속체로부터 수직거리 2.4 m, 수평거리 1.5 m 이내인 충전 우려 금속체를 접지 대상으로 규정해요.' },
+      { question: '규칙 제301조부터 제310조 등의 적용이 제외되는 대지전압 상한은?', answers: ['30 V 이하', '50 V 이하', '60 V 이하', '100 V 이하', '150 V 이하'], correct: 0, kind: 'numeric', explanation: '해당 조항들에는 대지전압 30 V 이하인 전기기계·기구 등에 대한 적용 제외가 있어요. 이는 해당 조항의 적용범위 예외이지, 모든 상황에서 안전하다는 뜻은 아니에요.' }
+    );
+    const hardShortQuestions = [
+      '보호도체(PE)가 고장 때 제공하는 것은?',
+      '중성선(N)과 보호도체(PE)의 기능 차이는?',
+      '과전류 보호장치 선정 시 전선 보호에 필요한 기준 전류는?',
+      '차단용량은 예상 단락전류 이상인가요, 이하인가요?',
+      '전선 허용전류에 영향을 주는 설치 조건을 세 가지 쓰세요.',
+      '낙뢰·개폐 과도과전압 보호장치는?',
+      'TT 계통의 전원측과 설비측 접지 방식은?',
+      '주 보호등전위본딩으로 줄이는 위험 요소는?',
+      '배선공사 방법은 무엇을 기준으로 정하나요?',
+      'KEC 적용 시 확인해야 할 기준의 상태는?',
+      'TN 계통에서 전원 접지점과 노출도전부는 어떻게 연결되나요?',
+      'IT 계통의 전원측 절연·접지 방식은?',
+      '접지시스템을 정할 때 고려할 두 가지는?',
+      '저압 전기설비의 대표 보호 항목 세 가지는?',
+      '전선 종류와 식별을 확인하는 목적은?',
+      '안전한 전선 접속에 필요한 것은?',
+      '절연저항 측정으로 확인하는 것은?',
+      '분전반의 기본 기능은?',
+      '배전반 점검 때 지켜야 할 기본 사항은?',
+      '보호장치의 차단능력을 검토하는 핵심 이유는?',
+      '전압강하에 영향을 주는 주요 요인 세 가지는?',
+      '특수장소 배선설비 선정 시 우선 고려할 것은?',
+      '피뢰시스템의 목적은?',
+      '분산형 전원의 계통연계 시 확인할 것은?',
+      '전기저장장치 설치에 적용할 기준은?',
+      '과도 과전압 보호가 필요한 이유는?',
+      '설비 검사·유지관리 시 따라야 할 기준은?',
+      '고압·특고압의 접지·보호 검토 목적은?',
+      '전선 굵기를 허용전류에 맞춰 선정하는 이유는?',
+      '개폐기와 과전류 보호장치의 기능은 각각 무엇인가요?',
+      '전기철도·특수설비 기준 적용 시 확인할 것은?',
+      '절연보호와 접지보호는 어떤 관계인가요?',
+      '보호도체 접속 불량 시 우려되는 문제는?',
+      '안전한 배선·시공 전에 확인할 자료 세 가지는?',
+      '전기설비 점검 기록을 남기는 목적은?'
+    ];
+    const hardShortAnswers = [
+      '고장전류 경로 제공',
+      'N은 운전전류, PE는 보호',
+      '전선 허용전류',
+      '예상 단락전류 이상',
+      '주위온도·포설방법·회로집합',
+      '서지보호장치(SPD)',
+      '전원측과 설비측을 각각 접지',
+      '접촉 가능한 도전부 사이의 전위차 감소',
+      '설치 장소와 설비 조건에 맞는 공법',
+      '현행 기술기준과 KEC 개정 내용',
+      '전원점 접지, 노출도전부를 PE에 연결',
+      '전원측 절연 또는 임피던스 접지',
+      '계통 방식과 사용 조건',
+      '감전·과전류·과도 과전압 보호',
+      '전선 구분과 오접속 방지',
+      '기준에 맞는 접속 방법과 기구',
+      '전로의 절연 상태',
+      '분기회로 전원 분배와 개폐·보호',
+      '충전부 방호와 작업 절차 준수',
+      '예상 단락전류를 안전하게 차단 가능한지 확인',
+      '배선 길이·전류·전선 임피던스',
+      '장소의 위험 특성과 관련 기준',
+      '낙뢰 전류 처리와 피해 저감',
+      '계통연계 보호 기준',
+      '저장장치와 설치 조건에 맞는 안전 기준',
+      '낙뢰·개폐 과전압에 따른 절연 손상 방지',
+      '현행 기술기준과 규정',
+      '위험 전위와 감전 위험 관리',
+      '전선 과열과 절연 손상 방지',
+      '회로 개폐와 고장전류 차단',
+      '해당 분야의 별도 시설 기준',
+      '서로 다른 보호 수단',
+      '보호 경로 불확실과 보호장치 동작 문제',
+      '설계도면·설비 조건·적용 기준',
+      '이상 추세와 유지관리 이력 파악'
+    ];
+    quizSets.hard.forEach((question, index) => {
+      question.question = hardShortQuestions[index];
+      question.answers[question.correct] = hardShortAnswers[index];
+    });
+    quizSets.hard.push(
+      { question: '전압 구분에서 저압 교류의 상한은 몇 V인가요?', answers: ['1,000 V'], correct: 0, kind: 'numeric', numericAnswer: 1000, numericTolerance: 0.01, explanation: '저압 교류의 상한은 1,000 V예요.' },
+      { question: '전압 구분에서 저압 직류의 상한은 몇 V인가요?', answers: ['1,500 V'], correct: 0, kind: 'numeric', numericAnswer: 1500, numericTolerance: 0.01, explanation: '저압 직류의 상한은 1,500 V예요.' },
+      { question: '특별고압은 몇 kV를 초과하는 전압인가요?', answers: ['7 kV'], correct: 0, kind: 'numeric', numericAnswer: 7, numericTolerance: 0.01, explanation: '7 kV를 초과하면 특별고압으로 구분해요.' },
+      { question: '충전 우려 금속체를 접지하는 기준에서 지면과의 수직거리는 몇 m 이내인가요?', answers: ['2.4 m'], correct: 0, kind: 'numeric', numericAnswer: 2.4, numericTolerance: 0.01, explanation: '산업안전보건기준에 관한 규칙 제304조는 지면이나 접지된 금속체로부터 수직거리 2.4 m 이내인 충전 우려 금속체를 접지 대상으로 규정해요.' },
+      { question: '같은 접지 기준에서 지면과의 수평거리는 몇 m 이내인가요?', answers: ['1.5 m'], correct: 0, kind: 'numeric', numericAnswer: 1.5, numericTolerance: 0.01, explanation: '규칙 제304조의 수평거리 기준은 1.5 m 이내예요.' },
+      { question: '일반 감전방지용 누전차단기의 정격감도전류 상한은 몇 mA인가요?', answers: ['30 mA'], correct: 0, kind: 'numeric', numericAnswer: 30, numericTolerance: 0.01, explanation: '규칙 제304조의 일반 기준은 정격감도전류 30 mA 이하이며, 작동시간 기준은 0.03초 이내예요.' },
+      { question: '일반 감전방지용 누전차단기의 작동시간 상한은 몇 초인가요?', answers: ['0.03초'], correct: 0, kind: 'numeric', numericAnswer: 0.03, numericTolerance: 0.001, explanation: '규칙 제304조의 일반 기준은 작동시간 0.03초 이내예요.' },
+      { question: '충전전로 선간전압이 0.3 kV 초과 0.75 kV 이하일 때 접근한계거리는 몇 cm인가요?', answers: ['30 cm'], correct: 0, kind: 'numeric', numericAnswer: 30, numericTolerance: 0.01, explanation: '규칙 제321조의 접근한계거리 표에서 0.3 kV 초과 0.75 kV 이하는 30 cm예요.' },
+      { question: '충전전로 선간전압이 0.75 kV 초과 2 kV 이하일 때 접근한계거리는 몇 cm인가요?', answers: ['45 cm'], correct: 0, kind: 'numeric', numericAnswer: 45, numericTolerance: 0.01, explanation: '규칙 제321조의 접근한계거리 표에서 0.75 kV 초과 2 kV 이하는 45 cm예요.' },
+      { question: '충전전로 선간전압이 2 kV 초과 15 kV 이하일 때 접근한계거리는 몇 cm인가요?', answers: ['60 cm'], correct: 0, kind: 'numeric', numericAnswer: 60, numericTolerance: 0.01, explanation: '규칙 제321조의 접근한계거리 표에서 2 kV 초과 15 kV 이하는 60 cm예요.' },
+      { question: '충전전로 선간전압이 15 kV 초과 37 kV 이하일 때 접근한계거리는 몇 cm인가요?', answers: ['90 cm'], correct: 0, kind: 'numeric', numericAnswer: 90, numericTolerance: 0.01, explanation: '규칙 제321조의 접근한계거리 표에서 15 kV 초과 37 kV 이하는 90 cm예요.' },
+      { question: '충전전로 선간전압이 37 kV 초과 88 kV 이하일 때 접근한계거리는 몇 cm인가요?', answers: ['110 cm'], correct: 0, kind: 'numeric', numericAnswer: 110, numericTolerance: 0.01, explanation: '규칙 제321조의 접근한계거리 표에서 37 kV 초과 88 kV 이하는 110 cm예요.' },
+      { question: '대지전압 50 kV 이하의 충전전로에 유자격자가 아닌 작업자가 접근할 때 최소 이격거리는 몇 cm인가요?', answers: ['300 cm'], correct: 0, kind: 'numeric', numericAnswer: 300, numericTolerance: 0.01, explanation: '규칙 제321조에 따라 대지전압 50 kV 이하에서는 300 cm 이상 이격해야 해요.' },
+      { question: '대지전압 50 kV를 초과할 때, 전압이 10 kV 증가하면 비자격 작업자의 이격거리는 몇 cm 더 늘어나나요?', answers: ['10 cm'], correct: 0, kind: 'numeric', numericAnswer: 10, numericTolerance: 0.01, explanation: '규칙 제321조에 따라 50 kV 초과 시 대지전압이 10 kV 증가할 때마다 이격거리를 10 cm씩 늘려요.' }
+    );
     const quizBox = document.getElementById('quiz-box');
     const quizLevelNames = { easy: '쉬움', medium: '중간', hard: '어려움' };
     const quizRewards = { easy: '청포도 사탕', medium: '오레오', hard: '키보드 장판 2개 또는 블루투스 스피커 2개 중 하나 선택' };
@@ -679,15 +816,37 @@
       return matchingWords.length >= Math.min(2, keyWords.length);
     }
 
-    function drawQuestionBatch(level) {
-      const shuffled = [...quizSets[level]];
+    function isNumericAnswerCorrect(value, question) {
+      const numericValue = value.replace(/,/g, '').match(/-?\d+(?:\.\d+)?/);
+      return numericValue !== null && Math.abs(Number(numericValue[0]) - question.numericAnswer) <= question.numericTolerance;
+    }
+
+    function shuffleQuestions(questions) {
+      const shuffled = [...questions];
       for (let index = shuffled.length - 1; index > 0; index--) {
         const randomIndex = Math.floor(Math.random() * (index + 1));
         [shuffled[index], shuffled[randomIndex]] = [shuffled[randomIndex], shuffled[index]];
       }
-      const batch = shuffled.slice(0, 10);
+      return shuffled;
+    }
+
+    function drawQuestionBatch(level) {
+      const bank = quizSets[level];
+      let batch;
+      if (level === 'medium' || level === 'hard') {
+        const numericCount = level === 'medium' ? 2 + Math.floor(Math.random() * 2) : 3 + Math.floor(Math.random() * 2);
+        const numericQuestions = shuffleQuestions(bank.filter(question => question.kind === 'numeric')).slice(0, numericCount);
+        const conceptQuestions = shuffleQuestions(bank.filter(question => question.kind !== 'numeric')).slice(0, 10 - numericCount);
+        batch = shuffleQuestions([...numericQuestions, ...conceptQuestions]);
+      } else {
+        batch = shuffleQuestions(bank).slice(0, 10);
+      }
       const batchKey = batch.map(question => question.question).sort().join('|');
-      if (batchKey === previousQuestionBatches[level] && shuffled.length > 10) batch[0] = shuffled[10];
+      if (batchKey === previousQuestionBatches[level]) {
+        const numericKind = batch[0].kind === 'numeric';
+        const replacement = shuffleQuestions(bank.filter(question => (question.kind === 'numeric') === numericKind && !batch.includes(question)))[0];
+        if (replacement) batch[0] = replacement;
+      }
       previousQuestionBatches[level] = batch.map(question => question.question).sort().join('|');
       return batch;
     }
@@ -714,9 +873,10 @@
       const isSubjective = activeQuizLevel === 'hard';
       displayedOptions = isSubjective ? [] : getMultipleChoiceOptions(current, activeQuizLevel);
       const answerMarkup = isSubjective
-        ? '<form class="subjective-form"><label for="subjective-answer">정답을 직접 입력하세요</label><div class="subjective-entry"><input class="subjective-input" id="subjective-answer" type="text" autocomplete="off" required><button class="subjective-submit" type="submit">정답 확인</button></div></form>'
+        ? `<p class="answer-guidance">${current.kind === 'numeric' ? '문제에서 묻는 수치를 입력하세요. 단위는 문제에 표시되어 있습니다.' : '한 단어 또는 짧은 구절이면 충분합니다.'}</p><form class="subjective-form"><label for="subjective-answer">${current.kind === 'numeric' ? '수치 답안' : '단답형 답안'}</label><div class="subjective-entry"><input class="subjective-input" id="subjective-answer" type="text" placeholder="${current.kind === 'numeric' ? '수치 입력' : '핵심 용어 또는 짧은 구절'}" autocomplete="off" required><button class="subjective-submit" type="submit">정답 확인</button></div></form>`
         : `<div class="answers">${displayedOptions.map((answer, index) => `<button class="answer" type="button" data-index="${index}">${answer}</button>`).join('')}</div>`;
-      quizBox.innerHTML = `${quizLevelControls()}<div class="quiz-progress"><span>${quizLevelNames[activeQuizLevel]} 안전 퀴즈 · ${isSubjective ? '주관식' : `은행 ${quizSets[activeQuizLevel].length}문항`}</span><span>${questionIndex + 1} / ${activeQuestions.length}</span></div><div class="progress-track"><div class="progress-fill" style="width:${((questionIndex + 1) / activeQuestions.length) * 100}%"></div></div><h3 class="question">${current.question}</h3>${answerMarkup}<div class="quiz-response"></div>`;
+      const responseMode = current.kind === 'numeric' ? (isSubjective ? '주관식 · 수치' : '5지선다 · 수치') : isSubjective ? '주관식 · 단답형' : `은행 ${quizSets[activeQuizLevel].length}문항`;
+      quizBox.innerHTML = `${quizLevelControls()}<div class="quiz-progress"><span>${quizLevelNames[activeQuizLevel]} 안전 퀴즈 · ${responseMode}</span><span>${questionIndex + 1} / ${activeQuestions.length}</span></div><div class="progress-track"><div class="progress-fill" style="width:${((questionIndex + 1) / activeQuestions.length) * 100}%"></div></div><h3 class="question">${current.question}</h3>${answerMarkup}<div class="quiz-response"></div>`;
       bindQuizLevelControls();
       if (isSubjective) {
         quizBox.querySelector('.subjective-form').addEventListener('submit', event => {
@@ -732,7 +892,9 @@
     function selectAnswer(selected, isSubjective = false) {
       const current = activeQuestions[questionIndex];
       const expected = current.answers[current.correct];
-      const isCorrect = isSubjective ? isSubjectiveAnswerCorrect(selected, expected) : selected === expected;
+      const isCorrect = isSubjective
+        ? current.kind === 'numeric' ? isNumericAnswerCorrect(selected, current) : isSubjectiveAnswerCorrect(selected, expected)
+        : selected === expected;
       if (isCorrect) score++;
       if (isSubjective) {
         quizBox.querySelector('.subjective-input').disabled = true;
