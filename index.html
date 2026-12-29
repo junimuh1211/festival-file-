@@ -156,12 +156,15 @@
     .quiz-show-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:19px;color:#98752c}
     .quiz-show-heading span{font-size:11px;font-weight:800;letter-spacing:1px}
     .quiz-show-heading strong{font-family:'Black Han Sans',sans-serif;font-size:20px;color:#345a48}
-    .quiz-levels{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-bottom:24px;padding:5px;background:#f2eee2}
+    .quiz-levels{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-bottom:8px;padding:5px;background:#f2eee2}
     .quiz-level{display:grid;align-content:center;gap:3px;min-height:54px;border:0;background:transparent;color:#52705e;cursor:pointer;font-size:14px;font-weight:800}
     .quiz-level small{font-size:10px;font-weight:600;color:#8c8a7e}
     .quiz-level[aria-pressed="true"]{background:#b88b31;color:white;box-shadow:0 2px 6px rgba(89,65,21,.2)}
     .quiz-level[aria-pressed="true"] small{color:#fff3d3}
     .quiz-level:disabled{cursor:not-allowed;opacity:.5}
+    .quiz-reset-row{display:flex;justify-content:flex-end;margin-bottom:16px}
+    .quiz-reset{padding:7px 12px;border:1px solid #b5b4a8;background:transparent;color:#345a48;cursor:pointer;font-size:12px;font-weight:700}
+    .quiz-reset:hover{background:#f2eee2}
     .quiz-progress{display:flex;justify-content:space-between;color:#56826a;font-size:12px;font-weight:800}
     .progress-track{height:5px;background:#e5eee7;margin:12px 0 28px}
     .progress-fill{height:100%;background:#c59b3c;transition:width .25s}
@@ -211,7 +214,7 @@
     body[data-page="quiz"] footer{display:none}
     @media(max-width:800px){.header{height:auto;position:relative}.header-inner{padding:16px 0;align-items:flex-start;flex-direction:column;gap:14px}.nav{width:100%;gap:0;justify-content:space-between;font-size:12px}.nav .nav-quiz{padding:7px 10px}.hero{min-height:510px}.hero-content{padding:70px 0}.quick-inner{grid-template-columns:repeat(4,1fr)}.quick-title{grid-column:1/-1;padding:16px 0 8px}.quick a{padding:14px 10px;border-left:0;border-top:1px solid rgba(25,59,54,.2)}section{padding:75px 0}.about-grid{gap:35px}.quiz-layout{gap:40px}.gallery-grid{gap:12px}.tip{padding:20px}}
     @media(max-width:560px){.wrap{width:calc(100% - 36px)}.logo{font-size:21px}.nav{font-size:11px;gap:5px}.nav .nav-quiz{padding:7px}.hero{min-height:500px;background-position:60% center}.hero:before{background:rgba(8,38,33,.68)}h1{font-size:48px}.hero-copy{font-size:15px}.hero-note{right:18px}.quick-inner{grid-template-columns:repeat(2,1fr)}.quick a:nth-child(even){border-right:1px solid rgba(25,59,54,.2)}.section-heading{display:block}.section-desc{margin-top:12px}.about-grid,.quiz-layout{grid-template-columns:1fr}.about-panel{padding:28px}.gallery-grid{grid-template-columns:1fr;gap:30px}.photo-image{aspect-ratio:16/10}.knowledge-grid{grid-template-columns:1fr}.tip{min-height:0}.tip h3{margin-top:18px}.quiz-intro .quiz-star{display:none}.quiz-box{padding:25px}.footer-inner{align-items:flex-start;flex-direction:column}footer p{text-align:left}}
-    @media(max-width:560px){body[data-page="quiz"] #quiz{padding:12px 0}body[data-page="quiz"] .quiz-layout{gap:22px}body[data-page="quiz"] .quiz-intro .eyebrow{margin-bottom:8px}body[data-page="quiz"] .quiz-intro h2{font-size:42px}body[data-page="quiz"] .quiz-intro p{font-size:13px;line-height:1.55;margin-top:10px}body[data-page="quiz"] .quiz-box{padding:19px}body[data-page="quiz"] .quiz-show-heading{margin-bottom:12px}body[data-page="quiz"] .quiz-levels{margin-bottom:14px}body[data-page="quiz"] .progress-track{margin:9px 0 18px}body[data-page="quiz"] .question{font-size:19px;margin-bottom:16px}}
+    @media(max-width:560px){body[data-page="quiz"] #quiz{padding:12px 0}body[data-page="quiz"] .quiz-layout{gap:22px}body[data-page="quiz"] .quiz-intro .eyebrow{margin-bottom:8px}body[data-page="quiz"] .quiz-intro h2{font-size:42px}body[data-page="quiz"] .quiz-intro p{font-size:13px;line-height:1.55;margin-top:10px}body[data-page="quiz"] .quiz-box{padding:19px}body[data-page="quiz"] .quiz-show-heading{margin-bottom:12px}body[data-page="quiz"] .progress-track{margin:9px 0 18px}body[data-page="quiz"] .question{font-size:19px;margin-bottom:16px}}
     @media(max-width:420px){.subjective-entry{grid-template-columns:1fr}}
     @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{transition:none!important;animation:none!important}}
   </style>
@@ -331,7 +334,7 @@
       <div class="safety-note">출제기준 적용기간: 산업안전산업기사 2025.1.1~2026.12.31, 전기기능사·전기산업기사 2024.1.1~2026.12.31. 아래 내용은 관련 범위를 요약한 학습자료이며 실제 출제문항은 아닙니다. 실제 설비 작업과 기준 적용은 현행 규정을 확인하고 전문가에게 맡기세요. 위험 상황에는 119에 신고하세요.<br><a href="https://www.q-net.or.kr/cst006.do?id=cst00601&amp;code=1202&amp;gSite=Q&amp;gId=" target="_blank" rel="noopener">큐넷 출제기준 자료실</a> · <a href="https://www.law.go.kr/법령/산업안전보건기준에관한규칙" target="_blank" rel="noopener">산업안전보건기준에 관한 규칙</a> · <a href="https://www.law.go.kr/행정규칙/한국전기설비규정" target="_blank" rel="noopener">한국전기설비규정(KEC)</a></div>
     </div></section>
     <section id="quiz" class="quiz-section"><div class="wrap quiz-layout">
-      <div class="quiz-intro"><div class="eyebrow">CHALLENGE YOURSELF</div><h2>도전! 전기 안전<br><span class="quiz-title-accent">골든벨</span></h2><p>문제은행에서 매회 5문항이 출제돼요.<br>3개 이상 맞히면 다음 난이도가 열립니다.</p><div class="quiz-star" aria-hidden="true">✳</div></div>
+      <div class="quiz-intro"><div class="eyebrow">CHALLENGE YOURSELF</div><h2>도전! 전기 안전<br><span class="quiz-title-accent">골든벨</span></h2><p>문제은행에서 매회 5문항이 출제돼요.<br>1·2단계는 3개, 3단계는 4개 이상 맞히면 통과합니다.</p><div class="quiz-star" aria-hidden="true">✳</div></div>
       <div class="quiz-box" id="quiz-box" aria-live="polite"></div>
     </div></section>
   </main>
@@ -658,9 +661,9 @@
     });
     const quizBox = document.getElementById('quiz-box');
     const quizQuestionCount = 5;
-    const quizPassingScore = 3;
+    const quizPassingScores = { easy: 3, medium: 3, hard: 4 };
     const quizLevelNames = { easy: '쉬움', medium: '중간', hard: '어려움' };
-    const quizRewards = { easy: '청포도 사탕', medium: '오레오', hard: '키보드 장판 2개 또는 블루투스 스피커 2개 중 하나 선택' };
+    const quizRewards = { easy: '청포도 사탕', medium: '오레오', hard: '스피커 또는 마우스패드' };
     const quizLevelOrder = ['easy', 'medium', 'hard'];
     const unlockedQuizLevels = new Set(['easy']);
     const clearedQuizLevels = new Set();
@@ -676,7 +679,7 @@
         const unlocked = unlockedQuizLevels.has(level);
         const state = clearedQuizLevels.has(level) ? '통과' : unlocked ? (activeQuizLevel === level ? (quizStarted ? '진행 중' : '선택됨') : '도전 가능') : '잠김';
         return `<button class="quiz-level" type="button" data-level="${level}" aria-pressed="${activeQuizLevel === level}" ${unlocked ? '' : 'disabled'}><span>${quizLevelNames[level]}</span><small>${state}</small></button>`;
-      }).join('')}</div>`;
+      }).join('')}</div><div class="quiz-reset-row"><button class="quiz-reset" type="button">처음부터 다시 하기 ↺</button></div>`;
     }
 
     function bindQuizLevelControls() {
@@ -687,6 +690,20 @@
         score = 0;
         showQuizReady();
       }));
+      quizBox.querySelector('.quiz-reset').addEventListener('click', () => {
+        if (!window.confirm('정말 초기화하시겠습니까? 1단계부터 다시 시작합니다.')) return;
+        unlockedQuizLevels.clear();
+        unlockedQuizLevels.add('easy');
+        clearedQuizLevels.clear();
+        quizLevelOrder.forEach(level => { previousQuestionBatches[level] = ''; });
+        activeQuizLevel = 'easy';
+        activeQuestions = [];
+        displayedOptions = [];
+        questionIndex = 0;
+        score = 0;
+        showQuizReady();
+        quizBox.querySelector('.quiz-start').focus();
+      });
     }
 
     function quizPrizeGuide() {
@@ -781,7 +798,7 @@
 
     function showQuizReady() {
       quizStarted = false;
-      quizBox.innerHTML = `${quizLevelControls()}<div class="quiz-progress"><span>${quizLevelNames[activeQuizLevel]} 안전 퀴즈 · 은행 ${quizSets[activeQuizLevel].length}문항</span><span>${quizQuestionCount}문항 도전</span></div><h3 class="question" style="margin-top:20px">준비됐나요?</h3><p class="result-copy">${quizQuestionCount}문항을 풀고 ${quizPassingScore}개 이상 맞히면 다음 단계로 올라갑니다.</p>${quizPrizeGuide()}<button class="button quiz-next quiz-start" type="button">도전하기 <span class="arrow">→</span></button>`;
+      quizBox.innerHTML = `${quizLevelControls()}<div class="quiz-progress"><span>${quizLevelNames[activeQuizLevel]} 안전 퀴즈 · 은행 ${quizSets[activeQuizLevel].length}문항</span><span>${quizQuestionCount}문항 도전</span></div><h3 class="question" style="margin-top:20px">준비됐나요?</h3><p class="result-copy">${quizQuestionCount}문항을 풀고 ${quizPassingScores[activeQuizLevel]}개 이상 맞히면 ${activeQuizLevel === 'hard' ? '통과합니다' : '다음 단계로 올라갑니다'}.</p>${quizPrizeGuide()}<button class="button quiz-next quiz-start" type="button">도전하기 <span class="arrow">→</span></button>`;
       bindQuizLevelControls();
       quizBox.querySelector('.quiz-start').addEventListener('click', () => startQuiz());
     }
@@ -817,7 +834,8 @@
 
     function showResult() {
       quizStarted = false;
-      const passed = score >= quizPassingScore;
+      const passingScore = quizPassingScores[activeQuizLevel];
+      const passed = score >= passingScore;
       const currentLevelIndex = quizLevelOrder.indexOf(activeQuizLevel);
       const nextLevel = quizLevelOrder[currentLevelIndex + 1];
       if (passed) {
@@ -825,13 +843,13 @@
         if (nextLevel) unlockedQuizLevels.add(nextLevel);
       }
       const prizeMessage = passed && !nextLevel
-        ? `<div class="result-prize">어려움 성공 상품: ${quizRewards[activeQuizLevel]}. 둘 중 원하는 상품을 선택해 운영진에게 결과 화면을 보여주세요.</div>`
+        ? `<div class="result-prize">${quizRewards[activeQuizLevel]} 중 하나를 골라서 가져가시면 됩니다.</div>`
         : passed
           ? `<div class="result-prize">성공 상품: ${quizRewards[activeQuizLevel]}. ${quizLevelNames[nextLevel]} 난이도가 열렸습니다.</div>`
-          : `<div class="result-prize">통과 기준은 ${quizQuestionCount}문항 중 ${quizPassingScore}문항입니다. 다시 도전해 보세요.</div>`;
+          : `<div class="result-prize">통과 기준은 ${quizQuestionCount}문항 중 ${passingScore}문항입니다. 다시 도전해 보세요.</div>`;
       const advance = passed && nextLevel;
       const buttonText = advance ? `${currentLevelIndex + 2}단계 문제 풀기` : '새 문제로 다시 도전';
-      quizBox.innerHTML = `${quizLevelControls()}<div class="quiz-progress"><span>${quizLevelNames[activeQuizLevel]} 퀴즈 결과 · 은행 ${quizSets[activeQuizLevel].length}문항</span><span>${activeQuestions.length} / ${activeQuestions.length}</span></div><h3 class="question" style="margin-top:28px">${passed ? '통과했어요!' : '조금 더 도전해 봐요!'}</h3><div class="result-score">${score} / ${activeQuestions.length}</div><p class="result-copy">${passed ? '정답 기준을 달성했어요.' : '해설을 다시 살펴보고 같은 난이도에 재도전할 수 있어요.'}</p>${prizeMessage}<button class="button quiz-next" type="button">${buttonText} <span class="arrow">${advance ? '→' : '↻'}</span></button>`;
+      quizBox.innerHTML = `${quizLevelControls()}<div class="quiz-progress"><span>${quizLevelNames[activeQuizLevel]} 퀴즈 결과 · 은행 ${quizSets[activeQuizLevel].length}문항</span><span>${activeQuestions.length} / ${activeQuestions.length}</span></div><h3 class="question" style="margin-top:28px">${passed ? (nextLevel ? '통과했어요!' : '축하합니다!') : '조금 더 도전해 봐요!'}</h3><div class="result-score">${score} / ${activeQuestions.length}</div><p class="result-copy">${passed ? '정답 기준을 달성했어요.' : '해설을 다시 살펴보고 같은 난이도에 재도전할 수 있어요.'}</p>${prizeMessage}<button class="button quiz-next" type="button">${buttonText} <span class="arrow">${advance ? '→' : '↻'}</span></button>`;
       bindQuizLevelControls();
       quizBox.querySelector('.quiz-next').addEventListener('click', () => {
         if (advance) startQuiz(nextLevel);
